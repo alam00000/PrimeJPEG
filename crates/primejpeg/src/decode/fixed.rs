@@ -3,8 +3,9 @@
 //! Samples are whole multiples of one over [`UNIT`], and bands come with the synthesis
 //! scaling already in them, as [`Bands::scaled`](super::dwt::Bands::scaled) has it. Sums
 //! saturate rather than wrap. A high sample between its second and fourth steps is up to
-//! 4.2 times what the level puts out, so a level that puts out the nominal range of 8-bit
-//! samples uses a little over half of what 16 bits hold.
+//! 4.6 times what the line it is on comes to, and that line, in the high rows of a level, is up
+//! to 2.13 times the picture. No picture of 8-bit samples thus takes a level past 1252 times
+//! one level of them, which leaves two fifths of what 16 bits hold for the coder's loss.
 
 use super::dwt::{ALPHA, BETA, DELTA, Fast, GAMMA, K, Op, vlift, vrow};
 use super::geom::Band;
@@ -28,8 +29,9 @@ pub struct Fix(pub i16);
 #[repr(transparent)]
 pub struct Fix53(pub i16);
 
-/// Fixed samples to one level of the samples coded.
-pub(crate) const UNIT: u32 = 32;
+/// Fixed samples to one level of the samples coded. Twice as many would hold 1024 levels, which
+/// text and line art go past.
+pub(crate) const UNIT: u32 = 16;
 
 /// Deepest samples that leave room for the unit.
 pub(crate) const DEPTH: u8 = 8;

@@ -126,7 +126,7 @@ primejpeg.decode(data, *, reduce=0, layers=None, region=None, components=None,
 | `bits` | `8` or `16` | Bits per sample in the result |
 | `interleaved` | `bool` | `True`: shape `(height, width, channels)`. `False`: `(channels, height, width)`. |
 | `colour` | `bool` | `True` gives RGBA, converted through the file's colour specification |
-| `precise`, `exact` | `bool` | Decode lossy files in full floating point, or in 64-bit. Slower; the default is already within a hundredth of a decibel. |
+| `precise`, `exact` | `bool` | Decode lossy files in full floating point, or in 64-bit. Slower; the default is already within a few hundredths of a decibel at usual rates. |
 
 ### `Image`
 

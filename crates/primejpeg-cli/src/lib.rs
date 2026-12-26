@@ -105,7 +105,7 @@ const DECODE: &str = "decode options:
   --exact               decode 9/7 data in 64-bit floating point (default 32-bit)
   --precise             decode 9/7 data in floating point throughout; by default the last
                         level of 8-bit data is in 16-bit fixed point, which is faster and
-                        within a hundredth of a decibel
+                        within a few hundredths of a decibel at usual rates
   --cmyk                keep four CMYK components unconverted (TIFF photometric 5)
   --index FILE          write the tiles, tile-parts and packets of the input with their positions
   --block-stats FILE    write a CSV row per code-block: place, missing bit-planes, passes, bytes

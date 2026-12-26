@@ -93,7 +93,7 @@ They apply in the order given.
 
 ## Speed and precision
 
-Lossy (9/7) pictures are decoded in 32-bit floating point by default, with the last level of 8-bit data in 16-bit fixed point. That is faster, and within a hundredth of a decibel of the exact result.
+Lossy (9/7) pictures are decoded in 32-bit floating point by default, with the last level of 8-bit data in 16-bit fixed point. That is faster, and within a few hundredths of a decibel at usual rates of the exact result.
 
 | Flag | What it does |
 |---|---|

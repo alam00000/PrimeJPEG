@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- 8-bit lossy pictures with hard edges, such as scanned text and line art, no longer come out with
+  scattered wrong pixels. The last two levels of the 9/7 wavelet are lifted in 16-bit fixed point,
+  which held up to 1024 levels where such a picture may take them to 1252; it now holds 2048.
+  Pictures decoded with `--precise` were not affected.
+
 ## 0.1.5
 
 - PrimeJPEG is now licensed under Apache 2.0 only, with a root `NOTICE` file and package metadata.

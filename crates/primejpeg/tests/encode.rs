@@ -849,6 +849,48 @@ fn fully_decoded_roi_reconstructs_like_background() {
     }
 }
 
+/// Black and white side by side takes the last levels of the 9/7 kernel furthest past the range
+/// of the picture; the 16-bit samples they are lifted in must hold that.
+#[test]
+fn hard_edges_decode_as_in_floating_point() {
+    let noise = |n: usize, size: u32| {
+        let mut state = 7u32;
+        let mut image = rgb(size, size);
+        image.components.truncate(n);
+        for v in image.components.iter_mut().flat_map(|c| c.data.iter_mut()) {
+            state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            *v = if state >> 31 == 0 { 0 } else { 255 };
+        }
+        image
+    };
+    for n in [1, 3] {
+        let opts = Options {
+            reversible: false,
+            ..Options::default()
+        };
+        let bytes = encode::encode(&noise(n, 256), &opts).unwrap();
+        let mut doc = Document::parse(&bytes).unwrap();
+        for reduce in [0, 1] {
+            let view = primejpeg::api::View {
+                reduce,
+                ..Default::default()
+            };
+            doc.codestream.precise = false;
+            let fast = doc.decode_view(&bytes, &view).unwrap();
+            doc.codestream.precise = true;
+            let exact = doc.decode_view(&bytes, &view).unwrap();
+            for (a, b) in fast.components.iter().zip(&exact.components) {
+                let off = a.data.iter().zip(&b.data).map(|(a, b)| a.abs_diff(*b));
+                assert!(
+                    off.max().unwrap() <= 1,
+                    "{n} components at 1/{}",
+                    1 << reduce
+                );
+            }
+        }
+    }
+}
+
 #[test]
 fn progression_changes_round_trip() {
     let image = rgb(90, 70);
